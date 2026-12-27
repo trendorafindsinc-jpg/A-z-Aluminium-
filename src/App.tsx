@@ -29,10 +29,13 @@ function App() {
   const [formError, setFormError] = useState('')
   const heroRef = useRef<HTMLElement>(null)
   useEffect(() => {
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     const ctx = gsap.context(() => {
-      gsap.from('.hero-copy > *', { y: 30, opacity: 0, duration: 1, stagger: .12, ease: 'power3.out', delay: .1 })
-      gsap.from('.hero-art', { opacity: 0, scale: 1.035, duration: 1.5, ease: 'power2.out' })
-      gsap.utils.toArray<HTMLElement>('[data-reveal]').forEach(el => gsap.from(el, { y: 30, opacity: 0, duration: .8, ease: 'power2.out', scrollTrigger: { trigger: el, start: 'top 86%', once: true } }))
+      if (!reducedMotion) {
+        gsap.from('.hero-copy > *', { y: 30, opacity: 0, duration: 1, stagger: .12, ease: 'power3.out', delay: .1 })
+        gsap.from('.hero-art', { opacity: 0, scale: 1.035, duration: 1.5, ease: 'power2.out' })
+        gsap.utils.toArray<HTMLElement>('[data-reveal]').forEach(el => gsap.from(el, { y: 30, opacity: 0, duration: .8, ease: 'power2.out', scrollTrigger: { trigger: el, start: 'top 86%', once: true } }))
+      }
     }, heroRef)
     const observer = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) setActive(e.target.id) }), { rootMargin: '-30% 0px -60% 0px' })
     document.querySelectorAll('main section[id]').forEach(s => observer.observe(s))
